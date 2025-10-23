@@ -1,0 +1,41 @@
+### =======================================
+### GÜVENLİK TESTİ (İzinsiz Erişim)
+### =======================================
+# Bu isteği yolladığınızda 401 Unauthorized (İzin Gerekli) hatası almalıyız.
+GET http://localhost:8080/api/products
+
+
+### =======================================
+### İLK ADMIN KULLANICISINI OLUŞTURMA (KAYIT)
+### =======================================
+# SecurityConfig'de bu adresi "permitAll" (herkese açık) yapmıştık.
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123", 
+  "role": "ADMIN"
+}
+
+### =======================================
+### GİRİŞ TESTİ VE ÜRÜNLERİ LİSTELEME (Yetkili Erişim)
+### =======================================
+# Yukarıdaki isteği yolladıktan sonra, bu isteği yollayın.
+# "admin" ve "admin123" bilgilerini kullanarak giriş yapacak
+# ve 200 OK (Başarılı) cevabını almalıyız.
+GET http://localhost:8080/api/products
+Authorization: Basic admin admin123
+
+
+### =======================================
+### İLK OPERATOR KULLANICISINI OLUŞTURMA (KAYIT)
+### =======================================
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "operator",
+  "password": "operator123", 
+  "role": "OPERATOR"
+}
