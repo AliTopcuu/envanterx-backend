@@ -55,18 +55,42 @@ return productRepository.save(newProduct);
     }
     
     // Varolan bir ürünü güncelle
+    @Transactional
     public Product updateProduct(Integer productId, ProductUpdateRequest request) {
         // 1. Önce ürünü veritabanından bul
-Product product = getProductById(productId); 
+Product product = getProductById(productId);
 
-// 2. Bu ürünü, H'nin (Frontend) yolladığı DTO'daki verilerle doldur
-product.setName(request.getName());
-product.setUnitCost(request.getUnitCost());
-product.setAlertThreshold(request.getAlertThreshold());
+    // 2. Diğer alanları (isim, maliyet, eşik) DTO'dan güncelle
+    product.setName(request.getName());
+    product.setUnitCost(request.getUnitCost());
+    product.setAlertThreshold(request.getAlertThreshold());
 
-// 3. 'id' aynı kaldı, 'stockQuantity' ve 'movements' DOKUNULMADI.
-// Güncellenmiş ürünü kaydet
-return productRepository.save(product);
+    // 3. STOK KONTROLÜ VE HAREKET KAYDI (Yeni mantık)
+    // İstenen yeni stok miktarı (request'ten gelen) ile 
+    // veritabanındaki eski stok miktarı birbirinden FARKLI MI?
+    if (product.getStockQuantity() != request.getStockQuantity()) {
+
+        // Farklıysa, aradaki farkı hesapla
+        int fark = request.getStockQuantity() - product.getStockQuantity(); 
+        // Örn: Yeni=50, Eski=40 -> Fark = +10 (Stok Düzeltme Girişi)
+        // Örn: Yeni=30, Eski=40 -> Fark = -10 (Stok Düzeltme Çıkışı / Kayıp)
+
+        // Bu farkı kaydetmek için yeni bir Stok Hareketi oluştur
+        StockMovement movement = new StockMovement();
+        movement.setProduct(product);
+        movement.setQuantity(fark); // Aradaki farkı kaydet (pozitif veya negatif)
+        movement.setType("MANUEL_DUZELTME"); // Tipini 'DÜZELTME' yap
+
+        // Yeni hareketi veritabanına kaydet
+        stockMovementRepository.save(movement);
+
+        // 4. Şimdi ürünün stok miktarını istenen yeni miktara ayarla
+        product.setStockQuantity(request.getStockQuantity());
+    }
+
+    // 5. Ürünün son halini (güncellenmiş isim VE stokla) kaydet
+    // (@Transactional sayesinde bu iki 'save' işlemi de başarılı olursa onaylanır)
+    return productRepository.save(product);
     }
     
     // Bir ürünü sil

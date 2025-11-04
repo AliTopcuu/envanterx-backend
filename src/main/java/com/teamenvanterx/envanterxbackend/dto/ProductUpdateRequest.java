@@ -9,7 +9,7 @@ public class ProductUpdateRequest {
     private String name;
     private double unitCost;
     private int alertThreshold;
-    
+    private int stockQuantity;
     // Dikkat et: 'id', 'stockQuantity' ve 'movements' burada YOK.
     // 'id' URL'den geliyor.
     // 'stockQuantity' ve 'movements' sadece 'sell'/'purchase' ile güncellenir.
