@@ -1,6 +1,7 @@
 package com.teamenvanterx.envanterxbackend.controller;
 
 import com.teamenvanterx.envanterxbackend.dto.ProductCreateRequest;
+import com.teamenvanterx.envanterxbackend.dto.ProductUpdateRequest;
 import com.teamenvanterx.envanterxbackend.model.Product;
 import com.teamenvanterx.envanterxbackend.service.ProductService;
 import org.springframework.http.ResponseEntity;
@@ -41,8 +42,8 @@ public class ProductController {
 
     // PUT /api/products/5  (ID'si 5 olan ürünü güncelle)
     @PutMapping("/{id}")
-    public ResponseEntity<Product> updateProduct(@PathVariable Integer id, @RequestBody Product productDetails) {
-        Product updatedProduct = productService.updateProduct(id, productDetails);
+    public ResponseEntity<Product> updateProduct(@PathVariable Integer id, @RequestBody ProductUpdateRequest request) {
+        Product updatedProduct = productService.updateProduct(id, request);
         return ResponseEntity.ok(updatedProduct);
     }
 

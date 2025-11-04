@@ -1,6 +1,7 @@
 package com.teamenvanterx.envanterxbackend.service;
 
 import com.teamenvanterx.envanterxbackend.dto.ProductCreateRequest;
+import com.teamenvanterx.envanterxbackend.dto.ProductUpdateRequest;
 // Gerekli kütüphaneleri import ediyoruz
 import com.teamenvanterx.envanterxbackend.model.Product;
 import com.teamenvanterx.envanterxbackend.model.StockMovement;
@@ -54,18 +55,18 @@ return productRepository.save(newProduct);
     }
     
     // Varolan bir ürünü güncelle
-    public Product updateProduct(Integer productId, Product productDetails) {
-        Product product = getProductById(productId); // Önce ürünü veritabanından bul
-        
-        // Sadece H'nin (Frontend) formdan göndereceği alanları güncelle
-        product.setName(productDetails.getName());
-        product.setUnitCost(productDetails.getUnitCost());
-        product.setAlertThreshold(productDetails.getAlertThreshold());
-        
-        // ÖNEMLİ NOT: Stok miktarı (stockQuantity) buradan güncellenmemeli. 
-        // Stok, sadece "satış" veya "alım" ile güncellenir.
-        
-        return productRepository.save(product); // Güncellenmiş ürünü kaydet
+    public Product updateProduct(Integer productId, ProductUpdateRequest request) {
+        // 1. Önce ürünü veritabanından bul
+Product product = getProductById(productId); 
+
+// 2. Bu ürünü, H'nin (Frontend) yolladığı DTO'daki verilerle doldur
+product.setName(request.getName());
+product.setUnitCost(request.getUnitCost());
+product.setAlertThreshold(request.getAlertThreshold());
+
+// 3. 'id' aynı kaldı, 'stockQuantity' ve 'movements' DOKUNULMADI.
+// Güncellenmiş ürünü kaydet
+return productRepository.save(product);
     }
     
     // Bir ürünü sil
