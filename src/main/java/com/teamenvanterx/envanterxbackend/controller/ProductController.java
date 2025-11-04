@@ -1,5 +1,6 @@
 package com.teamenvanterx.envanterxbackend.controller;
 
+import com.teamenvanterx.envanterxbackend.dto.ProductCreateRequest;
 import com.teamenvanterx.envanterxbackend.model.Product;
 import com.teamenvanterx.envanterxbackend.service.ProductService;
 import org.springframework.http.ResponseEntity;
@@ -33,9 +34,9 @@ public class ProductController {
 
     // POST /api/products  (Yeni ürün yarat)
     @PostMapping
-    public Product createProduct(@RequestBody Product product) {
+    public Product createProduct(@RequestBody ProductCreateRequest request) {
         // @RequestBody: H'nin yolladığı JSON'u Product nesnesine çevirir
-        return productService.createProduct(product);
+        return productService.createProduct(request);
     }
 
     // PUT /api/products/5  (ID'si 5 olan ürünü güncelle)

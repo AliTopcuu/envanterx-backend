@@ -1,5 +1,6 @@
 package com.teamenvanterx.envanterxbackend.service;
 
+import com.teamenvanterx.envanterxbackend.dto.ProductCreateRequest;
 // Gerekli kütüphaneleri import ediyoruz
 import com.teamenvanterx.envanterxbackend.model.Product;
 import com.teamenvanterx.envanterxbackend.model.StockMovement;
@@ -39,10 +40,17 @@ public class ProductService {
     }
 
     // Yeni bir ürün oluştur
-    public Product createProduct(Product product) {
-        // Yeni ürünün stoğu (stockQuantity) genellikle 0 olarak başlar veya 
-        // formdan gelen değerle (product.getStockQuantity()) kaydedilir.
-        return productRepository.save(product);
+    public Product createProduct(ProductCreateRequest request) {
+        Product newProduct = new Product();
+
+// 2. Bu yeni nesneyi, H'nin (Frontend) yolladığı DTO'daki verilerle doldur
+newProduct.setName(request.getName());
+newProduct.setStockQuantity(request.getStockQuantity());
+newProduct.setUnitCost(request.getUnitCost());
+newProduct.setAlertThreshold(request.getAlertThreshold());
+
+// 3. 'id' ve 'movements' alanları boş olan bu temiz nesneyi veritabanına kaydet
+return productRepository.save(newProduct);
     }
     
     // Varolan bir ürünü güncelle
