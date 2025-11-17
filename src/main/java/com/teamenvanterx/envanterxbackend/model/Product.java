@@ -24,6 +24,7 @@ public class Product {
     
     @JsonManagedReference
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @Column(name = "image_url", length = 512)
     private String imageUrl;
     private List<StockMovement> movements;
 }
