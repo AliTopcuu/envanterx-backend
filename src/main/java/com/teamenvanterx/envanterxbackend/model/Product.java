@@ -15,13 +15,15 @@ public class Product {
 
     @Column(nullable = false)
     private String name;
-
+    
     private int stockQuantity; 
 
     private double unitCost; 
 
     private int alertThreshold; 
+    
     @JsonManagedReference
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private String imageUrl;
     private List<StockMovement> movements;
 }

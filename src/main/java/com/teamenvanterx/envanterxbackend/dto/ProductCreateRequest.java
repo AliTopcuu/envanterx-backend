@@ -10,6 +10,7 @@ public class ProductCreateRequest {
     private int stockQuantity;
     private double unitCost;
     private int alertThreshold;
+    private String imageUrl;
     
     // Dikkat et: 'id' ve 'movements' burada YOK.
 }
