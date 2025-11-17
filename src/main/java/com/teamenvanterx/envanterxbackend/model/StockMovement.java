@@ -1,9 +1,11 @@
 package com.teamenvanterx.envanterxbackend.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; // BU SATIRI EKLEYİN (BackReference yerine)
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
+import java.time.ZoneId; // Yeni
+import java.time.ZonedDateTime; // Yeni
 
 @Data
 @Entity
@@ -14,11 +16,9 @@ public class StockMovement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    // DEĞİŞİKLİK BURADA:
-    @ManyToOne(fetch = FetchType.EAGER) // LAZY yerine EAGER yaptık (Veriyi hemen getirsin)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "product_id", nullable = false)
-    @JsonIgnoreProperties("movements") // BackReference yerine bunu kullanıyoruz. 
-    // Anlamı: "Product'ı getir ama içindeki 'movements' listesini getirme."
+    @JsonIgnoreProperties("movements")
     private Product product;
 
     @Column(nullable = false)
@@ -32,6 +32,7 @@ public class StockMovement {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
+       
+        createdAt = ZonedDateTime.now(ZoneId.of("Europe/Istanbul")).toLocalDateTime();
     }
 }
