@@ -1,11 +1,11 @@
 package com.teamenvanterx.envanterxbackend.model;
-import com.teamenvanterx.envanterxbackend.model.ProductCategory;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
-
 import jakarta.persistence.*;
 import lombok.Data;
 import java.util.List;
+
+
 
 @Data
 @Entity
@@ -25,14 +25,15 @@ public class Product {
 
     private int alertThreshold; 
     
-    
     @Column(name = "image_url", length = 512) 
     private String imageUrl;
-    @Enumerated(EnumType.STRING) 
-@Column(nullable = false)
-private ProductCategory category; 
+
+    // YENİ EKLENEN KATEGORİ ALANI
+    @Enumerated(EnumType.STRING) // Enum'ı veritabanına metin olarak kaydet
+    @Column(nullable = false)
+    private ProductCategory category; 
     
-    
+    // JSON döngüsünü engeller
     @JsonIgnore
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<StockMovement> movements; 
