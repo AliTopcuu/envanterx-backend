@@ -50,6 +50,7 @@ newProduct.setStockQuantity(request.getStockQuantity());
 newProduct.setUnitCost(request.getUnitCost());
 newProduct.setAlertThreshold(request.getAlertThreshold());
 newProduct.setImageUrl(request.getImageUrl());
+newProduct.setCategory(request.getCategory());
 // 3. 'id' ve 'movements' alanları boş olan bu temiz nesneyi veritabanına kaydet
 return productRepository.save(newProduct);
     }
@@ -65,6 +66,7 @@ Product product = getProductById(productId);
     product.setUnitCost(request.getUnitCost());
     product.setAlertThreshold(request.getAlertThreshold());
     product.setImageUrl(request.getImageUrl());
+    product.setCategory(request.getCategory());
     // 3. STOK KONTROLÜ VE HAREKET KAYDI (Yeni mantık)
     // İstenen yeni stok miktarı (request'ten gelen) ile 
     // veritabanındaki eski stok miktarı birbirinden FARKLI MI?

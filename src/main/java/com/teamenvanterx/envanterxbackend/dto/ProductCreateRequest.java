@@ -1,8 +1,10 @@
 package com.teamenvanterx.envanterxbackend.dto;
 
+import com.teamenvanterx.envanterxbackend.model.ProductCategory;
+
 import lombok.Data;
 
-@Data // Lombok: get/set metotlarını otomatik oluşturur
+@Data 
 public class ProductCreateRequest {
     
     // H (Frontend) tarafından 'girilebilen' alanlar:
@@ -11,6 +13,6 @@ public class ProductCreateRequest {
     private double unitCost;
     private int alertThreshold;
     private String imageUrl;
+    private ProductCategory category;
     
-    // Dikkat et: 'id' ve 'movements' burada YOK.
 }

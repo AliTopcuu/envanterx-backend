@@ -22,11 +22,14 @@ public class Product {
 
     private int alertThreshold; 
     
-    // YENİ ALAN: Resim URL'si (Basit veritabanı sütunu olarak tanımlandı)
+    
     @Column(name = "image_url", length = 512) 
     private String imageUrl;
+    @Enumerated(EnumType.STRING) 
+@Column(nullable = false)
+private ProductCategory category; 
     
-    // MEVCUT İLİŞKİ: Stok Hareketleri (Koleksiyon olarak tanımlandı)
+    
     @JsonManagedReference
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<StockMovement> movements; 

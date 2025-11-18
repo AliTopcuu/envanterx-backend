@@ -1,5 +1,7 @@
 package com.teamenvanterx.envanterxbackend.dto;
 
+import com.teamenvanterx.envanterxbackend.model.ProductCategory;
+
 import lombok.Data;
 
 @Data // Lombok: get/set metotlarını otomatik oluşturur
@@ -11,7 +13,6 @@ public class ProductUpdateRequest {
     private int alertThreshold;
     private int stockQuantity;
     private String imageUrl;
-    // Dikkat et: 'id', 'stockQuantity' ve 'movements' burada YOK.
-    // 'id' URL'den geliyor.
-    // 'stockQuantity' ve 'movements' sadece 'sell'/'purchase' ile güncellenir.
+    private ProductCategory category;
+   
 }
