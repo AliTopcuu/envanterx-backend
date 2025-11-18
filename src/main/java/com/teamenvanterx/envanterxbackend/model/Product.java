@@ -1,5 +1,7 @@
 package com.teamenvanterx.envanterxbackend.model;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+
 import jakarta.persistence.*;
 import lombok.Data;
 import java.util.List;
@@ -30,7 +32,7 @@ public class Product {
 private ProductCategory category; 
     
     
-    @JsonManagedReference
+    @JsonIgnore
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<StockMovement> movements; 
 }
