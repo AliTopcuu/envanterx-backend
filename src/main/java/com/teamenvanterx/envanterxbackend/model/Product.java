@@ -6,6 +6,7 @@ import lombok.Data;
 import java.util.List;
 
 
+import com.teamenvanterx.envanterxbackend.model.ProductCategory; 
 
 @Data
 @Entity
@@ -28,7 +29,10 @@ public class Product {
     @Column(name = "image_url", length = 512) 
     private String imageUrl;
 
-    // Kategori alanı silinmiştir.
+    // YENİ EKLENEN KATEGORİ ALANI
+    @Enumerated(EnumType.STRING) // Enum'ı veritabanına metin olarak kaydet
+    @Column(nullable = false)
+    private ProductCategory category; 
     
     // JSON döngüsünü engeller
     @JsonIgnore
