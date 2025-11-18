@@ -1,6 +1,6 @@
 package com.teamenvanterx.envanterxbackend.dto;
 
-import com.teamenvanterx.envanterxbackend.model.ProductCategory; // <-- YENİ EKLENDİ
+
 import lombok.Data;
 
 @Data 
@@ -13,7 +13,5 @@ public class ProductUpdateRequest {
     private int stockQuantity;
     private String imageUrl;
     
-    // YENİ ALAN: Kategori
-    private ProductCategory category;
     
 }

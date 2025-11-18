@@ -45,7 +45,7 @@ public class ProductService {
         newProduct.setAlertThreshold(request.getAlertThreshold());
         newProduct.setImageUrl(request.getImageUrl());
         
-        // Kategori satırı kaldırılmıştır.
+        
         
         return productRepository.save(newProduct);
     }
@@ -62,7 +62,7 @@ public class ProductService {
         product.setAlertThreshold(request.getAlertThreshold());
         product.setImageUrl(request.getImageUrl());
         
-        // Kategori satırı kaldırılmıştır.
+        
         
         // 3. STOK KONTROLÜ VE HAREKET KAYDI (Mevcut mantık)
         if (product.getStockQuantity() != request.getStockQuantity()) {

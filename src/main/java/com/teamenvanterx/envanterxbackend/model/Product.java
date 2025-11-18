@@ -5,8 +5,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import java.util.List;
 
-
-import com.teamenvanterx.envanterxbackend.model.ProductCategory; 
+// ProductCategory importu silinmiştir
 
 @Data
 @Entity
@@ -29,10 +28,7 @@ public class Product {
     @Column(name = "image_url", length = 512) 
     private String imageUrl;
 
-    // YENİ EKLENEN KATEGORİ ALANI
-    @Enumerated(EnumType.STRING) // Enum'ı veritabanına metin olarak kaydet
-    @Column(nullable = false)
-    private ProductCategory category; 
+    // Kategori alanı silinmiştir.
     
     // JSON döngüsünü engeller
     @JsonIgnore
