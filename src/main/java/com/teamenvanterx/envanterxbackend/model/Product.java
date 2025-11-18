@@ -1,4 +1,5 @@
 package com.teamenvanterx.envanterxbackend.model;
+import com.teamenvanterx.envanterxbackend.model.ProductCategory;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 
