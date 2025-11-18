@@ -1,6 +1,5 @@
 package com.teamenvanterx.envanterxbackend.dto;
 
-import com.teamenvanterx.envanterxbackend.model.ProductCategory;
 
 import lombok.Data;
 
@@ -13,6 +12,6 @@ public class ProductCreateRequest {
     private double unitCost;
     private int alertThreshold;
     private String imageUrl;
-    private ProductCategory category;
+    // private ProductCategory category; <-- SİLİNDİ
     
 }

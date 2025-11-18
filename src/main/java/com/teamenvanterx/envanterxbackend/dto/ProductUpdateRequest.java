@@ -1,10 +1,9 @@
 package com.teamenvanterx.envanterxbackend.dto;
 
-import com.teamenvanterx.envanterxbackend.model.ProductCategory;
 
 import lombok.Data;
 
-@Data // Lombok: get/set metotlarını otomatik oluşturur
+@Data 
 public class ProductUpdateRequest {
     
     // H (Frontend) tarafından 'güncellenebilen' alanlar:
@@ -13,6 +12,6 @@ public class ProductUpdateRequest {
     private int alertThreshold;
     private int stockQuantity;
     private String imageUrl;
-    private ProductCategory category;
-   
+    // private ProductCategory category; <-- SİLİNDİ
+    
 }

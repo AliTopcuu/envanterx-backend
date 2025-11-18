@@ -45,8 +45,7 @@ public class ProductService {
         newProduct.setAlertThreshold(request.getAlertThreshold());
         newProduct.setImageUrl(request.getImageUrl());
         
-        // YENİ EKLENTİ: Kategori bilgisini kaydet
-        newProduct.setCategory(request.getCategory()); 
+        // Kategori satırı kaldırılmıştır.
         
         return productRepository.save(newProduct);
     }
@@ -57,14 +56,13 @@ public class ProductService {
         // 1. Önce ürünü veritabanından bul
         Product product = getProductById(productId);
 
-        // 2. Diğer alanları (isim, maliyet, eşik, resim, kategori) DTO'dan güncelle
+        // 2. Diğer alanları (isim, maliyet, eşik, resim) DTO'dan güncelle
         product.setName(request.getName());
         product.setUnitCost(request.getUnitCost());
         product.setAlertThreshold(request.getAlertThreshold());
         product.setImageUrl(request.getImageUrl());
         
-        // YENİ EKLENTİ: Kategori bilgisini güncelle
-        product.setCategory(request.getCategory()); 
+        // Kategori satırı kaldırılmıştır.
         
         // 3. STOK KONTROLÜ VE HAREKET KAYDI (Mevcut mantık)
         if (product.getStockQuantity() != request.getStockQuantity()) {
