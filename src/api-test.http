@@ -39,3 +39,12 @@ Content-Type: application/json
   "password": "operator123", 
   "role": "OPERATOR"
 }
+
+POST https://envanterx-backend-production.up.railway.app//api/auth/register
+Content-Type: application/json
+
+{
+  "username": "ali",
+  "password": "ali123", 
+  "role": "USER"
+}
