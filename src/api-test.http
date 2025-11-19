@@ -40,11 +40,23 @@ Content-Type: application/json
   "role": "OPERATOR"
 }
 
-POST https://envanterx-backend-production.up.railway.app//api/auth/register
+### 
+
+POST https://envanterx-backend-production.up.railway.app/api/auth/register
 Content-Type: application/json
 
 {
   "username": "ali",
   "password": "ali123", 
+  "role": "USER"
+}
+### 
+
+POST https://envanterx-backend-production.up.railway.app/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "bim.as",
+  "password": "bim123", 
   "role": "USER"
 }

@@ -7,7 +7,14 @@ import java.util.List;
 
 public interface StockMovementRepository extends JpaRepository<StockMovement, Integer> {
     
-    // Bu metot, JPA tarafından otomatik olarak SQL sorgusuna çevrilir:
-    // "createdAt tarihi verilen tarihten SONRA olanları bul ve YENİDEN ESKİYE sırala"
+    // MEVCUT: Tarih filtresi (Bunu muhtemelen raporlar veya dashboard için kullanıyordun)
     List<StockMovement> findByCreatedAtAfterOrderByCreatedAtDesc(LocalDateTime date);
+
+    
+
+    // 1. ADMIN İÇİN: Tüm kayıtları getir ama en yeniden en eskiye sırala
+    List<StockMovement> findAllByOrderByCreatedAtDesc();
+
+    // 2. USER/OPERATOR İÇİN: Sadece "createdBy" alanı şu isim olanları getir
+    List<StockMovement> findByCreatedByOrderByCreatedAtDesc(String username);
 }

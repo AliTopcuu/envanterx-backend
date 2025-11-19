@@ -30,6 +30,9 @@ public class StockMovement {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    @Column(name = "created_by")
+    private String createdBy;
+
     @PrePersist
     protected void onCreate() {
        
