@@ -1,10 +1,14 @@
-package com.teamenvanterx.envanterxbackend.dto;
+ppackage com.teamenvanterx.envanterxbackend.dto;
 
 import lombok.Data;
 
-@Data // Lombok: get/set metotlarını otomatik oluşturur
+@Data
 public class StockRequest {
-    // H'nin yollayacağı JSON bu 2 alanı içerecek:
     private Integer productId;
     private int quantity;
+    
+    // YENİ EKLENEN ALAN:
+    // Satışı yapan veya satın alan şirketin ID'si
+    // (Eğer null gelirse anonim işlem sayılır)
+    private Integer userId; 
 }

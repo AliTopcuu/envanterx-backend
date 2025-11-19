@@ -4,8 +4,10 @@ import com.teamenvanterx.envanterxbackend.dto.ProductCreateRequest;
 import com.teamenvanterx.envanterxbackend.dto.ProductUpdateRequest;
 import com.teamenvanterx.envanterxbackend.model.Product;
 import com.teamenvanterx.envanterxbackend.model.StockMovement;
+import com.teamenvanterx.envanterxbackend.model.User; // YENİ IMPORT
 import com.teamenvanterx.envanterxbackend.repository.ProductRepository;
 import com.teamenvanterx.envanterxbackend.repository.StockMovementRepository;
+import com.teamenvanterx.envanterxbackend.repository.UserRepository; // YENİ IMPORT
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -15,94 +17,91 @@ public class ProductService {
 
     private final ProductRepository productRepository;
     private final StockMovementRepository stockMovementRepository;
+    private final UserRepository userRepository; // YENİ: Kullanıcı verisi için
 
-    public ProductService(ProductRepository productRepository, StockMovementRepository stockMovementRepository) {
+    // Constructor güncellendi: UserRepository eklendi
+    public ProductService(ProductRepository productRepository, 
+                          StockMovementRepository stockMovementRepository,
+                          UserRepository userRepository) {
         this.productRepository = productRepository;
         this.stockMovementRepository = stockMovementRepository;
+        this.userRepository = userRepository;
     }
 
     // --- TEMEL CRUD İŞLEMLERİ ---
 
-    // Tüm ürünleri getir
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
 
-    // Tek bir ürünü ID ile getir
     public Product getProductById(Integer productId) {
         return productRepository.findById(productId)
                 .orElseThrow(() -> new RuntimeException("Ürün bulunamadı: " + productId));
     }
 
-    // Yeni bir ürün oluştur
     public Product createProduct(ProductCreateRequest request) {
         Product newProduct = new Product();
-
-        // DTO'dan verileri kopyala
         newProduct.setName(request.getName());
         newProduct.setStockQuantity(request.getStockQuantity());
         newProduct.setUnitCost(request.getUnitCost());
         newProduct.setAlertThreshold(request.getAlertThreshold());
         newProduct.setImageUrl(request.getImageUrl());
-        
-        
-        
         return productRepository.save(newProduct);
     }
     
-    // Varolan bir ürünü güncelle
     @Transactional
     public Product updateProduct(Integer productId, ProductUpdateRequest request) {
-        // 1. Önce ürünü veritabanından bul
         Product product = getProductById(productId);
 
-        // 2. Diğer alanları (isim, maliyet, eşik, resim) DTO'dan güncelle
         product.setName(request.getName());
         product.setUnitCost(request.getUnitCost());
         product.setAlertThreshold(request.getAlertThreshold());
         product.setImageUrl(request.getImageUrl());
         
-        
-        
-        // 3. STOK KONTROLÜ VE HAREKET KAYDI (Mevcut mantık)
         if (product.getStockQuantity() != request.getStockQuantity()) {
-
             int fark = request.getStockQuantity() - product.getStockQuantity(); 
-            
             StockMovement movement = new StockMovement();
             movement.setProduct(product);
             movement.setQuantity(fark);
             movement.setType("MANUEL_DUZELTME"); 
-
             stockMovementRepository.save(movement);
-
             product.setStockQuantity(request.getStockQuantity());
         }
 
-        // 5. Ürünün son halini kaydet
         return productRepository.save(product);
     }
     
-    // Bir ürünü sil
     public void deleteProduct(Integer productId) {
         productRepository.deleteById(productId);
     }
 
-    // --- STOK GÜNCELLEME ALGORİTMASI (Mevcut Fonksiyonlar) ---
+    // --- GÜNCELLENEN STOK GÜNCELLEME ALGORİTMASI ---
     
     @Transactional
-    public Product sellProduct(Integer productId, int quantityToSell) {
+    // YENİ PARAMETRE: Integer userId (Satın alan kişi/şirket ID'si)
+    // Eğer userId null gelirse, anonim satış gibi işlem görür.
+    public Product sellProduct(Integer productId, int quantityToSell, Integer userId) {
         Product product = getProductById(productId);
 
         if (product.getStockQuantity() < quantityToSell) {
             throw new RuntimeException("Yetersiz stok! Mevcut stok: " + product.getStockQuantity());
         }
 
+        // YENİ: Kullanıcıyı Bulma
+        User buyer = null;
+        if (userId != null) {
+            buyer = userRepository.findById(userId)
+                    .orElseThrow(() -> new RuntimeException("Kullanıcı bulunamadı ID: " + userId));
+        }
+
+        // Stok Düşürme
         product.setStockQuantity(product.getStockQuantity() - quantityToSell);
         Product updatedProduct = productRepository.save(product);
 
+        // Hareketi Kaydetme
         StockMovement movement = new StockMovement();
         movement.setProduct(updatedProduct);
+        movement.setUser(buyer); // YENİ: Hareketi kullanıcıyla ilişkilendir
         movement.setQuantity(-quantityToSell);
         movement.setType("SATIS");
         stockMovementRepository.save(movement);
@@ -126,7 +125,7 @@ public class ProductService {
         return updatedProduct;
     }
     
-    // --- RAPORLAMA SERVİSLERİ (Mevcut Fonksiyonlar) ---
+    // --- RAPORLAMA SERVİSLERİ ---
     
     public List<Product> getLowStockProducts() {
         return productRepository.findLowStockProducts();

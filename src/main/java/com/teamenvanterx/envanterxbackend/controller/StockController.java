@@ -7,8 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/stock") // Adres: /api/stock
-@CrossOrigin // H'nin arayüzünün bağlanabilmesi için
+@RequestMapping("/api/stock")
+@CrossOrigin
 public class StockController {
 
     private final ProductService productService;
@@ -17,25 +17,30 @@ public class StockController {
         this.productService = productService;
     }
 
-    // POST /api/stock/sell (Satış yap ve stoğu düşür)
+    // POST /api/stock/sell (Satış yap)
     @PostMapping("/sell")
     public ResponseEntity<?> sellProduct(@RequestBody StockRequest request) {
-        // try-catch: Service katmanında "Yetersiz Stok" hatası fırlatmıştık.
-        // O hatayı burada yakalayıp H'ye (Frontend) düzgün bir mesaj yollamalıyız.
         try {
-            Product updatedProduct = productService.sellProduct(request.getProductId(), request.getQuantity());
-            return ResponseEntity.ok(updatedProduct); // Başarılıysa 200 OK ve güncel ürün
+            
+            Product updatedProduct = productService.sellProduct(
+                request.getProductId(), 
+                request.getQuantity(),
+                request.getUserId() // <-- YENİ PARAMETRE
+            );
+            return ResponseEntity.ok(updatedProduct);
         } catch (RuntimeException e) {
-            // Hata olursa (örn: "Yetersiz Stok!"), H'ye 400 Bad Request yolla
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    // POST /api/stock/purchase (Alım yap ve stoğu artır)
+    // POST /api/stock/purchase (Alım yap)
     @PostMapping("/purchase")
     public ResponseEntity<Product> purchaseProduct(@RequestBody StockRequest request) {
-        // Alım işleminde (şimdilik) hata beklemediğimiz için try-catch yok
-        Product updatedProduct = productService.purchaseProduct(request.getProductId(), request.getQuantity());
+        
+        Product updatedProduct = productService.purchaseProduct(
+            request.getProductId(), 
+            request.getQuantity()
+        );
         return ResponseEntity.ok(updatedProduct);
     }
 }

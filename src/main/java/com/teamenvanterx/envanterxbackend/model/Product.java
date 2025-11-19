@@ -28,9 +28,7 @@ public class Product {
     @Column(name = "image_url", length = 512) 
     private String imageUrl;
 
-    // Kategori alanı silinmiştir.
     
-    // JSON döngüsünü engeller
     @JsonIgnore
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<StockMovement> movements; 
