@@ -60,3 +60,8 @@ Content-Type: application/json
   "password": "bim123", 
   "role": "USER"
 }
+### =======================================
+### LOGOUT (ÇIKIŞ) TESTİ
+### =======================================
+POST https://envanterx-backend-production.up.railway.app/api/auth/logout
+Authorization: Basic admin admin123

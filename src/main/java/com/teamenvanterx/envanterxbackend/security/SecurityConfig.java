@@ -11,11 +11,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-@Configuration // Bu sınıfın bir yapılandırma sınıfı olduğunu belirtir
-@EnableWebSecurity // Spring Security'i web katmanında aktif eder
+@Configuration 
+@EnableWebSecurity 
 public class SecurityConfig {
 
-    // Şifreleri "hash"lemek (şifrelemek) için bir Bean (nesne) oluşturuyoruz
+    
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -28,12 +28,14 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             
             // 2. Session (Oturum) yönetimini kapatıyoruz.
-            // API'miz "stateless" (durumsuz) olacak. Her istek kendini doğrulamalı (ileride JWT ile).
+            // API'miz "stateless" (durumsuz) olacak. Her istek kendini doğrulamalı.
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             
             // 3. HTTP Basic (kullanıcı adı:şifre) ile giriş yapmayı basitçe açıyoruz
-            // H (Frontend) her istekte bu bilgiyi gönderecek (Axios ile)
             .httpBasic(Customizer.withDefaults())
+
+           
+            .logout(logout -> logout.disable())
             
             // 4. ADRES (ENDPOINT) BAZLI YETKİLENDİRME (Plandaki Rollere Göre)
             .authorizeHttpRequests(auth -> auth
@@ -54,8 +56,6 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/reports/**").authenticated()
 
                 // NOT: Şimdilik kullanıcı oluşturma adresini herkese açık bırakacağız
-                // ki ilk 'ADMIN' kullanıcımızı oluşturabilelim.
-                // Gerçek projede bu kısıtlanmalı.
                 .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
 
                 // Geri kalan tüm istekler mutlaka giriş (authentication) gerektirsin

@@ -3,14 +3,20 @@ package com.teamenvanterx.envanterxbackend.controller;
 import com.teamenvanterx.envanterxbackend.model.Role;
 import com.teamenvanterx.envanterxbackend.model.User;
 import com.teamenvanterx.envanterxbackend.repository.UserRepository;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal; // Giriş yapan kullanıcıyı almak için
+import java.security.Principal;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin // H'nin arayüzünün bağlanabilmesi için
+@CrossOrigin // Frontend'in (React) bağlanabilmesi için
 public class AuthController {
 
     private final UserRepository userRepository;
@@ -24,11 +30,10 @@ public class AuthController {
     // POST /api/auth/register (Yeni Kullanıcı Kaydı)
     @PostMapping("/register")
     public User registerUser(@RequestBody User user) {
-        // ŞİFREYİ ŞİFRELE (HASH'LE)
-        // Veritabanına şifreleri ASLA düz metin olarak kaydetmeyiz.
+        // Şifreyi hash'le
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         
-        // Rolü varsayılan olarak OPERATOR yap (veya formdan gelen role'ü ayarla)
+        // Rolü varsayılan olarak OPERATOR yap
         if(user.getRole() == null) {
             user.setRole(Role.OPERATOR);
         }
@@ -37,12 +42,24 @@ public class AuthController {
     }
 
     // GET /api/auth/me (Giriş yapan ben kimim?)
-    // H (Frontend), sayfa yenilendiğinde giriş yapmış kullanıcıyı 
-    // doğrulamak için bu adresi kullanabilir.
     @GetMapping("/me")
     public Principal getLoggedInUser(Principal principal) {
-        // Spring Security, httpBasic ile giriş yapıldığında
-        // kullanıcıyı 'principal' nesnesine koyar.
         return principal;
+    }
+
+    // --- YENİ EKLENEN KISIM: LOGOUT ---
+    // POST /api/auth/logout
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response) {
+        // 1. Mevcut güvenlik bağlamını (kimlik bilgisini) al
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        
+        // 2. Eğer kullanıcı giriş yapmışsa, Spring Security handler'ı ile çıkış yaptır
+        if (auth != null) {
+            new SecurityContextLogoutHandler().logout(request, response, auth);
+        }
+
+        // 3. Başarılı mesajı dön
+        return ResponseEntity.ok("Başarıyla çıkış yapıldı.");
     }
 }
