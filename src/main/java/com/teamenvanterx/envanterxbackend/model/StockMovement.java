@@ -37,6 +37,6 @@ public class StockMovement {
     @PrePersist
     protected void onCreate() {
        
-        createdAt = ZonedDateTime.now(ZoneId.of("Europe/Istanbul  ")).toLocalDateTime();
+        createdAt = ZonedDateTime.now(ZoneId.of("Europe/Istanbul")).toLocalDateTime();
     }
 }

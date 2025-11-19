@@ -1,11 +1,8 @@
 package com.teamenvanterx.envanterxbackend.model;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.util.List;
-
-// ProductCategory importu silinmiştir
 
 @Data
 @Entity
@@ -25,6 +22,7 @@ public class Product {
 
     private int alertThreshold; 
     
+    // YENİ ALAN: Resim URL'si (Basit veritabanı sütunu olarak tanımlandı)
     @Column(name = "image_url", length = 512) 
     private String imageUrl;
 

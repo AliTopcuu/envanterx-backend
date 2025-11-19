@@ -4,22 +4,21 @@ import com.teamenvanterx.envanterxbackend.dto.ProductCreateRequest;
 import com.teamenvanterx.envanterxbackend.dto.ProductUpdateRequest;
 import com.teamenvanterx.envanterxbackend.model.Product;
 import com.teamenvanterx.envanterxbackend.model.StockMovement;
-import com.teamenvanterx.envanterxbackend.model.User; // YENİ IMPORT
+import com.teamenvanterx.envanterxbackend.model.User; 
 import com.teamenvanterx.envanterxbackend.repository.ProductRepository;
 import com.teamenvanterx.envanterxbackend.repository.StockMovementRepository;
-import com.teamenvanterx.envanterxbackend.repository.UserRepository; // YENİ IMPORT
+import com.teamenvanterx.envanterxbackend.repository.UserRepository; 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
-@Service
+@Service 
 public class ProductService {
 
     private final ProductRepository productRepository;
     private final StockMovementRepository stockMovementRepository;
-    private final UserRepository userRepository; // YENİ: Kullanıcı verisi için
+    private final UserRepository userRepository; 
 
-    // Constructor güncellendi: UserRepository eklendi
     public ProductService(ProductRepository productRepository, 
                           StockMovementRepository stockMovementRepository,
                           UserRepository userRepository) {
@@ -79,7 +78,6 @@ public class ProductService {
     
     @Transactional
     // YENİ PARAMETRE: Integer userId (Satın alan kişi/şirket ID'si)
-    // Eğer userId null gelirse, anonim satış gibi işlem görür.
     public Product sellProduct(Integer productId, int quantityToSell, Integer userId) {
         Product product = getProductById(productId);
 
