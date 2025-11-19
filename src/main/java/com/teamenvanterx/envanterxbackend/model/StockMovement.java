@@ -20,7 +20,7 @@ public class StockMovement {
     @JoinColumn(name = "product_id", nullable = false)
     @JsonIgnoreProperties("movements")
     private Product product;
-    
+
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id") // Veritabanında 'user_id' sütunu oluşacak
     private User user;

@@ -1,5 +1,6 @@
 package com.teamenvanterx.envanterxbackend.model;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import com.fasterxml.jackson.annotation.JsonIgnore; // <-- EKSİK OLAN BUYDU
 import jakarta.persistence.*;
 import lombok.Data;
 import java.util.List;
@@ -22,11 +23,10 @@ public class Product {
 
     private int alertThreshold; 
     
-    // YENİ ALAN: Resim URL'si (Basit veritabanı sütunu olarak tanımlandı)
     @Column(name = "image_url", length = 512) 
     private String imageUrl;
 
-    
+    // JSON döngüsünü engeller
     @JsonIgnore
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<StockMovement> movements; 
