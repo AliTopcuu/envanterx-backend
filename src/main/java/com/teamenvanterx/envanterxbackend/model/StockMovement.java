@@ -33,6 +33,12 @@ public class StockMovement {
     @Column(name = "created_by")
     private String createdBy;
 
+    @Column
+    private String counterparty;
+
+    @Column
+    private String note;
+
     @PrePersist
     protected void onCreate() {
        

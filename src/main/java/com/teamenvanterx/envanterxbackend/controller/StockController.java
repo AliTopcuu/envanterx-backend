@@ -30,7 +30,12 @@ public class StockController {
     @PostMapping("/sell")
     public ResponseEntity<?> sellProduct(@RequestBody StockRequest request) {
         try {
-            Product updatedProduct = productService.sellProduct(request.getProductId(), request.getQuantity());
+            Product updatedProduct = productService.sellProduct(
+                    request.getProductId(),
+                    request.getQuantity(),
+                    request.getCounterparty(),
+                    request.getNote()
+            );
             return ResponseEntity.ok(updatedProduct); 
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
@@ -40,7 +45,12 @@ public class StockController {
     // POST /api/stock/purchase
     @PostMapping("/purchase")
     public ResponseEntity<Product> purchaseProduct(@RequestBody StockRequest request) {
-        Product updatedProduct = productService.purchaseProduct(request.getProductId(), request.getQuantity());
+        Product updatedProduct = productService.purchaseProduct(
+                request.getProductId(),
+                request.getQuantity(),
+                request.getCounterparty(),
+                request.getNote()
+        );
         return ResponseEntity.ok(updatedProduct);
     }
 }
