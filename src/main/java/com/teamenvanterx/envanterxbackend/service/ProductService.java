@@ -77,6 +77,11 @@ public class ProductService {
 
     @Transactional
     public Product sellProduct(Integer productId, int quantityToSell) {
+        return sellProduct(productId, quantityToSell, null, null);
+    }
+
+    @Transactional
+    public Product sellProduct(Integer productId, int quantityToSell, String counterparty, String note) {
         Product product = getProductById(productId);
         if (product.getStockQuantity() < quantityToSell) {
             throw new RuntimeException("Yetersiz stok! Mevcut stok: " + product.getStockQuantity());
@@ -88,9 +93,10 @@ public class ProductService {
         movement.setProduct(updatedProduct);
         movement.setQuantity(-quantityToSell); 
         movement.setType("SATIS");
-        
-        
+
         movement.setCreatedBy(getCurrentUsername());
+        movement.setCounterparty(counterparty);
+        movement.setNote(note);
 
         stockMovementRepository.save(movement);
         return updatedProduct;
@@ -98,6 +104,11 @@ public class ProductService {
     
     @Transactional
     public Product purchaseProduct(Integer productId, int quantityToPurchase) {
+        return purchaseProduct(productId, quantityToPurchase, null, null);
+    }
+
+    @Transactional
+    public Product purchaseProduct(Integer productId, int quantityToPurchase, String counterparty, String note) {
         Product product = getProductById(productId);
         product.setStockQuantity(product.getStockQuantity() + quantityToPurchase);
         Product updatedProduct = productRepository.save(product);
@@ -106,9 +117,10 @@ public class ProductService {
         movement.setProduct(updatedProduct);
         movement.setQuantity(quantityToPurchase); 
         movement.setType("SATIN_ALMA");
-        
-       
+
         movement.setCreatedBy(getCurrentUsername());
+        movement.setCounterparty(counterparty);
+        movement.setNote(note);
 
         stockMovementRepository.save(movement);
         return updatedProduct;
